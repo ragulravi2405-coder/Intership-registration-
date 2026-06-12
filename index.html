@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rahul Freelancing Internship – Apply Now</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Epilogue:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --red:       #E8192C;
+      --red-deep:  #B91220;
+      --red-soft:  #FF4757;
+      --red-pale:  #FFF0F1;
+      --red-mid:   rgba(232,25,44,0.1);
+      --red-glow:  rgba(232,25,44,0.18);
+      --black:     #111111;
+      --dark:      #1E1E1E;
+      --gray-9:    #2D2D2D;
+      --gray-7:    #555555;
+      --gray-5:    #888888;
+      --gray-3:    #CCCCCC;
+      --gray-1:    #F4F4F4;
+      --white:     #FFFFFF;
+      --border:    #E5E5E5;
+      --radius:    16px;
+      --shadow:    0 4px 32px rgba(0,0,0,0.08);
+      --shadow-lg: 0 12px 60px rgba(0,0,0,0.13);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Epilogue', sans-serif;
+      background: #F7F7F8;
+      color: var(--black);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── DECORATIVE BG SHAPES ── */
+    .bg-shape {
+      position: fixed; pointer-events: none; z-index: 0; border-radius: 50%;
+      filter: blur(80px); opacity: 0.55;
+    }
+    .bg-shape-1 {
+      width: 600px; height: 600px;
+      top: -200px; right: -180px;
+      background: radial-gradient(circle, rgba(232,25,44,0.15) 0%, transparent 70%);
+    }
+    .bg-shape-2 {
+      width: 400px; height: 400px;
+      bottom: -120px; left: -100px;
+      background: radial-gradient(circle, rgba(232,25,44,0.10) 0%, transparent 70%);
+    }
+    .bg-dots {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: radial-gradient(circle, #CCCCCC 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: 0.3;
+    }
+
+    /* ── HEADER BANNER ── */
+    .site-header {
+      position: relative; z-index: 20;
+      background: var(--black);
+      padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    }
+    .site-logo {
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem;
+      color: var(--white); letter-spacing: -0.5px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .site-logo .logo-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: var(--red);
+      animation: blink 1.6s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+    .site-header-badge {
+      padding: 5px 14px; border-radius: 99px;
+      background: var(--red); color: #fff;
+      font-size: 0.72rem; font-weight: 600; font-family: 'Syne', sans-serif;
+      letter-spacing: 0.8px;
+    }
+
+    /* ── WRAPPER ── */
+    .wrapper {
+      position: relative; z-index: 10;
+      max-width: 700px; margin: 0 auto;
+      padding: 44px 20px 100px;
+      animation: slideUp .7s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes slideUp {
+      from { opacity:0; transform:translateY(36px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center; margin-bottom: 40px;
+    }
+    .avatar-ring {
+      width: 88px; height: 88px; margin: 0 auto 20px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), var(--red-soft), #FF8A00);
+      padding: 4px;
+      animation: spin-slow 8s linear infinite;
+    }
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+    .avatar-inner {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: var(--white);
+      display: grid; place-items: center; font-size: 38px;
+      animation: spin-slow 8s linear infinite reverse;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--red-mid); border: 1.5px solid rgba(232,25,44,0.3);
+      border-radius: 99px; padding: 5px 16px;
+      font-size: 0.73rem; font-weight: 700; font-family: 'Syne', sans-serif;
+      color: var(--red); letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero-tag::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--red); animation: blink 1.6s infinite;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(1.9rem, 5.5vw, 2.9rem);
+      line-height: 1.1; letter-spacing: -2px; color: var(--black);
+      margin-bottom: 12px;
+    }
+    .hero h1 .highlight {
+      position: relative; display: inline-block;
+      color: var(--red);
+    }
+    .hero h1 .highlight::after {
+      content: ''; position: absolute;
+      bottom: 2px; left: 0; right: 0; height: 4px;
+      background: var(--red); border-radius: 99px;
+      opacity: 0.25;
+    }
+    .hero p {
+      color: var(--gray-5); font-size: 0.96rem; max-width: 440px;
+      margin: 0 auto; line-height: 1.7;
+    }
+
+    /* Role pills */
+    .roles {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin-top: 22px;
+    }
+    .role-pill {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 20px; border-radius: 99px;
+      font-size: 0.82rem; font-weight: 600; font-family: 'Syne', sans-serif;
+      border: 2px solid transparent; transition: transform .2s, box-shadow .2s;
+    }
+    .role-pill:hover { transform: translateY(-2px); }
+    .pill-red {
+      background: var(--red-pale); border-color: rgba(232,25,44,0.35); color: var(--red);
+      box-shadow: 0 2px 16px rgba(232,25,44,0.14);
+    }
+    .pill-dark {
+      background: var(--gray-1); border-color: var(--border); color: var(--gray-7);
+    }
+
+    /* ── STATS ROW ── */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 12px; margin-bottom: 32px;
+    }
+    .stat-card {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform .2s;
+    }
+    .stat-card:hover { transform: translateY(-2px); }
+    .stat-card .stat-val {
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem;
+      color: var(--red); display: block;
+    }
+    .stat-card .stat-lbl {
+      font-size: 0.73rem; color: var(--gray-5); font-weight: 500; margin-top: 2px;
+    }
+
+    /* ── PROGRESS ── */
+    .progress-wrap { margin-bottom: 10px; }
+    .progress-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.79rem; color: var(--gray-5); margin-bottom: 10px; font-weight: 500;
+    }
+    .progress-label strong { color: var(--black); font-family: 'Syne', sans-serif; }
+    .progress-track {
+      height: 6px; background: var(--border); border-radius: 99px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, var(--red-deep), var(--red-soft));
+      transition: width .55s cubic-bezier(.22,1,.36,1); width: 0%;
+    }
+    .steps { display: flex; gap: 6px; margin: 10px 0 28px; }
+    .step-dot {
+      flex: 1; height: 5px; border-radius: 99px;
+      background: var(--border); transition: background .4s;
+    }
+    .step-dot.active { background: var(--red); }
+    .step-dot.done   { background: rgba(232,25,44,0.4); }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 24px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-title::after {
+      content: ''; flex: 1; height: 1.5px;
+      background: linear-gradient(90deg, rgba(232,25,44,0.2), transparent);
+    }
+    .section-title .s-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: var(--red-pale); display: grid; place-items: center;
+      font-size: 15px;
+    }
+
+    /* ── FIELDS ── */
+    .field { margin-bottom: 20px; }
+    label {
+      display: block; font-size: 0.83rem; font-weight: 600;
+      color: var(--gray-7); margin-bottom: 8px; letter-spacing: 0.2px;
+    }
+    label .req { color: var(--red); margin-left: 2px; }
+    .field-hint { font-size: 0.74rem; color: var(--gray-5); margin-top: 5px; font-weight: 400; }
+
+    input[type=text], input[type=email], input[type=tel], input[type=number],
+    input[type=url], select, textarea {
+      width: 100%;
+      background: #FAFAFA;
+      border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 13px 16px;
+      color: var(--black);
+      font-family: 'Epilogue', sans-serif; font-size: 0.93rem;
+      transition: border-color .22s, box-shadow .22s, background .22s;
+      outline: none; -webkit-appearance: none;
+    }
+    input::placeholder, textarea::placeholder { color: var(--gray-3); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--red);
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(232,25,44,0.09);
+    }
+    select { cursor: pointer; }
+    textarea { resize: vertical; min-height: 90px; }
+
+    .field-wrap { position: relative; }
+    .field-icon {
+      position: absolute; left: 14px; top: 50%;
+      transform: translateY(-50%); font-size: 15px;
+      pointer-events: none; opacity: 0.5;
+    }
+    .field-wrap input, .field-wrap select { padding-left: 44px; }
+
+    /* Two-column fields */
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    /* ── RADIO BUTTONS ── */
+    .radio-group { display: flex; flex-direction: column; gap: 9px; margin-top: 4px; }
+    .radio-group.grid-2 {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 9px;
+    }
+    .radio-group.grid-3 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px;
+    }
+    .radio-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 16px; border: 1.5px solid var(--border);
+      border-radius: 10px; cursor: pointer;
+      background: #FAFAFA;
+      transition: border-color .2s, background .2s, box-shadow .2s;
+      font-size: 0.88rem; color: var(--gray-7); font-weight: 500;
+      position: relative;
+    }
+    .radio-item:hover {
+      border-color: var(--red); background: var(--red-pale);
+      box-shadow: 0 2px 12px rgba(232,25,44,0.1);
+    }
+    .radio-item input[type=radio] { display: none; }
+    .custom-radio {
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 2px solid var(--gray-3);
+      display: grid; place-items: center; flex-shrink: 0;
+      transition: border-color .2s, background .2s;
+    }
+    .custom-radio::after {
+      content: ''; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--red); opacity: 0;
+      transition: opacity .2s, transform .2s; transform: scale(0);
+    }
+    .radio-item input:checked ~ .custom-radio {
+      border-color: var(--red); background: var(--red-pale);
+    }
+    .radio-item input:checked ~ .custom-radio::after { opacity: 1; transform: scale(1); }
+    .radio-item:has(input:checked) {
+      border-color: var(--red); background: var(--red-pale);
+      box-shadow: 0 2px 16px rgba(232,25,44,0.12);
+      color: var(--red);
+    }
+    .radio-item .ri-icon { font-size: 16px; flex-shrink: 0; }
+    .radio-item .ri-label { flex: 1; }
+    .radio-item .ri-sub { font-size: 0.72rem; color: var(--gray-5); font-weight: 400; margin-top: 1px; }
+    .other-input {
+      flex: 1; background: transparent; border: none;
+      border-bottom: 1.5px solid var(--border);
+      border-radius: 0; padding: 2px 4px;
+      font-family: 'Epilogue', sans-serif; font-size: .87rem; color: var(--black);
+    }
+    .other-input:focus { outline: none; border-bottom-color: var(--red); }
+
+    /* ── ROLE CARDS ── */
+    .role-cards {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 6px;
+    }
+    .domain-cards {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 6px;
+    }
+    .role-card, .domain-card {
+      border: 2px solid var(--border);
+      border-radius: 14px; padding: 18px 16px; cursor: pointer;
+      transition: all .22s; text-align: center; position: relative;
+      background: #FAFAFA;
+    }
+    .role-card:hover, .domain-card:hover {
+      border-color: var(--red); background: var(--red-pale);
+      box-shadow: 0 4px 20px rgba(232,25,44,0.14);
+      transform: translateY(-2px);
+    }
+    .role-card input, .domain-card input { display: none; }
+    .role-card .rc-icon, .domain-card .dc-icon {
+      font-size: 28px; margin-bottom: 8px; display: block;
+    }
+    .role-card .rc-title, .domain-card .dc-title {
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: .82rem;
+      letter-spacing: .3px; margin-bottom: 4px; color: var(--black);
+    }
+    .role-card .rc-sub, .domain-card .dc-sub {
+      font-size: .72rem; color: var(--gray-5); line-height: 1.45;
+    }
+    .rc-check, .dc-check {
+      position: absolute; top: 10px; right: 10px; width: 18px; height: 18px;
+      border-radius: 50%; border: 2px solid var(--border);
+      display: grid; place-items: center; font-size: 9px;
+      transition: all .2s; color: transparent;
+    }
+    .role-card:has(input:checked), .domain-card:has(input:checked) {
+      border-color: var(--red); background: var(--red-pale);
+      box-shadow: 0 0 0 4px rgba(232,25,44,0.1);
+    }
+    .role-card:has(input:checked) .rc-check,
+    .domain-card:has(input:checked) .dc-check {
+      background: var(--red); border-color: var(--red); color: #fff;
+    }
+    .role-card:has(input:checked) .rc-title,
+    .domain-card:has(input:checked) .dc-title { color: var(--red); }
+
+    /* ── TIMELINE / STEPS CARD ── */
+    .timeline { display: flex; flex-direction: column; gap: 0; margin-top: 8px; }
+    .tl-item {
+      display: flex; gap: 16px; align-items: flex-start; padding-bottom: 20px;
+      position: relative;
+    }
+    .tl-item:not(:last-child)::before {
+      content: ''; position: absolute; left: 15px; top: 32px; bottom: 0;
+      width: 1.5px; background: var(--border);
+    }
+    .tl-dot {
+      width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+      background: var(--red-pale); border: 2px solid rgba(232,25,44,0.3);
+      display: grid; place-items: center; font-size: 14px; margin-top: 2px;
+    }
+    .tl-content .tl-head {
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: .88rem;
+      color: var(--black); margin-bottom: 3px;
+    }
+    .tl-content .tl-desc {
+      font-size: .79rem; color: var(--gray-5); line-height: 1.5;
+    }
+
+    /* ── LINKEDIN CARD ── */
+    .li-card {
+      background: linear-gradient(135deg, #EEF4FD, #F0F7FF);
+      border: 1.5px solid rgba(10,102,194,0.25);
+      border-radius: 14px; padding: 18px 20px;
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 22px;
+    }
+    .li-logo {
+      flex-shrink: 0; width: 44px; height: 44px; border-radius: 10px;
+      background: #0A66C2; display: grid; place-items: center;
+    }
+    .li-info { flex: 1; min-width: 0; }
+    .li-info p { font-size: .79rem; color: var(--gray-5); margin-bottom: 4px; font-weight: 500; }
+    .li-info a { color: #0A66C2; font-size: .82rem; text-decoration: none; word-break: break-all; line-height: 1.5; }
+    .li-btn {
+      flex-shrink: 0; padding: 9px 16px; background: #0A66C2; color: #fff;
+      border-radius: 8px; text-decoration: none; font-size: .78rem;
+      font-weight: 700; font-family: 'Syne', sans-serif; white-space: nowrap;
+      transition: transform .18s, box-shadow .18s;
+    }
+    .li-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(10,102,194,0.3); }
+
+    /* ── PERKS ── */
+    .perks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+    .perk-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 14px; background: #FAFAFA; border: 1.5px solid var(--border);
+      border-radius: 12px; font-size: .83rem; color: var(--gray-7);
+    }
+    .perk-item .perk-icon {
+      font-size: 20px; flex-shrink: 0; margin-top: 1px;
+    }
+    .perk-item .perk-text strong {
+      display: block; font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: .8rem; color: var(--black); margin-bottom: 2px;
+    }
+    .perk-item .perk-text span { font-size: .73rem; color: var(--gray-5); }
+
+    /* ── BUTTONS ── */
+    .btn-row { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+    .btn {
+      flex: 1; padding: 15px 24px; border-radius: 10px; border: none;
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: .92rem;
+      cursor: pointer; letter-spacing: .4px; min-width: 120px;
+      transition: transform .18s, box-shadow .18s, background .18s;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-back {
+      background: #F4F4F4; border: 1.5px solid var(--border);
+      color: var(--gray-7);
+    }
+    .btn-back:hover { background: var(--border); }
+    .btn-next {
+      background: linear-gradient(135deg, var(--red), var(--red-soft));
+      color: #fff; box-shadow: 0 4px 24px rgba(232,25,44,0.35);
+    }
+    .btn-next:hover { box-shadow: 0 8px 36px rgba(232,25,44,0.55); transform: translateY(-2px); }
+    .btn-submit {
+      background: linear-gradient(135deg, var(--red-deep), var(--red));
+      color: #fff; box-shadow: 0 4px 28px rgba(232,25,44,0.42);
+    }
+    .btn-submit:hover { box-shadow: 0 8px 40px rgba(232,25,44,0.65); transform: translateY(-2px); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+    /* ── PAGES ── */
+    .page { display: none; }
+    .page.active { display: block; animation: fadeSlide .4s cubic-bezier(.22,1,.36,1) both; }
+    .page.back-anim { animation: fadeSlideBack .4s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes fadeSlide { from{opacity:0;transform:translateX(20px);} to{opacity:1;transform:translateX(0);} }
+    @keyframes fadeSlideBack { from{opacity:0;transform:translateX(-20px);} to{opacity:1;transform:translateX(0);} }
+
+    /* ── MSG ── */
+    .msg { padding: 12px 16px; border-radius: 10px; font-size: .84rem; margin-top: 12px; display: none; }
+    .msg.error { background: rgba(232,25,44,.08); border: 1.5px solid rgba(232,25,44,.3); color: var(--red-deep); }
+    .msg.info  { background: rgba(34,197,94,.08); border: 1.5px solid rgba(34,197,94,.3); color: #16a34a; }
+
+    /* ── SPINNER ── */
+    .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; margin-right: 8px; vertical-align: middle; }
+    @keyframes spin { to{transform:rotate(360deg);} }
+
+    /* ── SUCCESS ── */
+    #successScreen {
+      display: none; text-align: center; padding: 60px 20px;
+      animation: fadeSlide .6s both;
+    }
+    .success-icon {
+      width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 28px;
+      background: linear-gradient(135deg, var(--red), var(--red-soft));
+      display: grid; place-items: center; font-size: 44px;
+      box-shadow: 0 0 60px rgba(232,25,44,0.4);
+      animation: pop .5s .3s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes pop { from{transform:scale(0);opacity:0;} to{transform:scale(1);opacity:1;} }
+    #successScreen h2 {
+      font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
+      color: var(--black); margin-bottom: 12px; letter-spacing: -1px;
+    }
+    #successScreen h2 span { color: var(--red); }
+    #successScreen p { color: var(--gray-5); font-size: .95rem; max-width: 340px; margin: 0 auto; line-height: 1.7; }
+    .success-links { display: flex; gap: 12px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+    .success-link {
+      padding: 12px 24px; border-radius: 10px; text-decoration: none;
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: .88rem;
+      transition: transform .18s, box-shadow .18s;
+    }
+    .success-link:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+    .sl-wa { background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; }
+    .sl-li { background: linear-gradient(135deg, #0A66C2, #1D4ED8); color: #fff; }
+
+    /* ── FOOTER ── */
+    .form-footer {
+      text-align: center; margin-top: 32px;
+      font-size: .78rem; color: var(--gray-5);
+    }
+    .form-footer a { color: var(--red); text-decoration: none; font-weight: 600; }
+
+    @media(max-width:520px) {
+      .wrapper { padding: 24px 14px 60px; }
+      .card { padding: 22px 16px; }
+      .btn-row { flex-direction: column-reverse; }
+      .role-cards, .domain-cards, .perks-grid { grid-template-columns: 1fr; }
+      .radio-group.grid-2, .radio-group.grid-3 { grid-template-columns: 1fr; }
+      .field-row { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- BG -->
+<div class="bg-dots"></div>
+<div class="bg-shape bg-shape-1"></div>
+<div class="bg-shape bg-shape-2"></div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="site-logo">
+    <div class="logo-dot"></div>
+    Rahul&nbsp;<span style="color:var(--red);">Dev</span>
+  </div>
+  <span class="site-header-badge">🔴 Accepting Applications</span>
+</header>
+
+<div class="wrapper">
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <div class="avatar-ring"><div class="avatar-inner">👨‍💻</div></div>
+    <div class="hero-tag">Open for Collaboration</div>
+    <h1>Rahul's <span class="highlight">Freelancing</span><br>Internship 2025</h1>
+    <p>Work on real-world projects, sharpen your skills across domains, build your portfolio, and launch your career with hands-on experience.</p>
+    <div class="roles">
+      <div class="role-pill pill-red">⚡ MERN Full Stack</div>
+      <div class="role-pill pill-dark">📊 Data Analytics</div>
+      <div class="role-pill pill-dark">🎨 UI/UX Design</div>
+      <div class="role-pill pill-red">🤖 AI / ML</div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <span class="stat-val">50+</span>
+      <span class="stat-lbl">Projects Delivered</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-val">FREE</span>
+      <span class="stat-lbl">Internship Cost</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-val">3mo</span>
+      <span class="stat-lbl">Program Duration</span>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <strong id="stepLabel">Step 1 of 5 — Personal Info</strong>
+      <span id="stepPct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+  <div class="steps" id="stepDots"></div>
+
+  <!-- ════ FORM ════ -->
+  <div id="formArea">
+
+    <!-- ── PAGE 1: Personal Info ── -->
+    <div class="page active" id="page1">
+      <div class="card">
+        <div class="section-title"><span class="s-icon">👤</span> Personal Info</div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>First Name <span class="req">*</span></label>
+            <div class="field-wrap">
+              <span class="field-icon">✏️</span>
+              <input type="text" id="fname" placeholder="First name"/>
+            </div>
+          </div>
+          <div class="field">
+            <label>Last Name <span class="req">*</span></label>
+            <div class="field-wrap">
+              <span class="field-icon">✏️</span>
+              <input type="text" id="lname" placeholder="Last name"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Email Address <span class="req">*</span></label>
+          <div class="field-wrap">
+            <span class="field-icon">📧</span>
+            <input type="email" id="email" placeholder="yourname@gmail.com"/>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>WhatsApp Number <span class="req">*</span></label>
+          <div class="field-wrap">
+            <span class="field-icon">📱</span>
+            <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX"/>
+          </div>
+          <p class="field-hint">Include country code (e.g. +91 for India)</p>
+        </div>
+
+        <div class="field">
+          <label>City / Location</label>
+          <div class="field-wrap">
+            <span class="field-icon">📍</span>
+            <input type="text" id="city" placeholder="e.g. Bangalore, India"/>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Gender</label>
+          <div class="radio-group grid-3">
+            <label class="radio-item">
+              <input type="radio" name="gender" value="Male"/>
+              <span class="custom-radio"></span>
+              <span class="ri-label">👨 Male</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="gender" value="Female"/>
+              <span class="custom-radio"></span>
+              <span class="ri-label">👩 Female</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="gender" value="Other"/>
+              <span class="custom-radio"></span>
+              <span class="ri-label">🌈 Other</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-next" onclick="nextPage(1)">Continue →</button>
+        </div>
+        <div class="msg error" id="err1"></div>
+      </div>
+    </div>
+
+    <!-- ── PAGE 2: Domain Selection ── -->
+    <div class="page" id="page2">
+      <div class="card">
+        <div class="section-title"><span class="s-icon">🎯</span> Choose Your Domain</div>
+
+        <div class="field">
+          <label>Which primary domain interests you? <span class="req">*</span></label>
+          <div class="domain-cards">
+
+            <label class="domain-card">
+              <input type="radio" name="domain" value="MERN Full Stack Developer"/>
+              <span class="dc-check">✓</span>
+              <span class="dc-icon">⚡</span>
+              <div class="dc-title">MERN Full Stack</div>
+              <div class="dc-sub">MongoDB · Express · React · Node.js</div>
+            </label>
+
+            <label class="domain-card">
+              <input type="radio" name="domain" value="Data Analytics"/>
+              <span class="dc-check">✓</span>
+              <span class="dc-icon">📊</span>
+              <div class="dc-title">Data Analytics</div>
+              <div class="dc-sub">Python · SQL · Power BI · Pandas</div>
+            </label>
+
+            <label class="domain-card">
+              <input type="radio" name="domain" value="UI/UX Design"/>
+              <span class="dc-check">✓</span>
+              <span class="dc-icon">🎨</span>
+              <div class="dc-title">UI/UX Design</div>
+              <div class="dc-sub">Figma · Prototyping · Research</div>
+            </label>
+
+            <label class="domain-card">
+              <input type="radio" name="domain" value="Artificial Intelligence / ML"/>
+              <span class="dc-check">✓</span>
+              <span class="dc-icon">🤖</span>
+              <div class="dc-title">AI / Machine Learning</div>
+              <div class="dc-sub">TensorFlow · Scikit-learn · NLP</div>
+            </label>
+
+            <label class="domain-card">
+              <input type="radio" name="domain" value="Mobile App Development"/>
+              <span class="dc-check">✓</span>
+              <span class="dc-icon">📱</span>
+              <div class="dc-title">Mobile Dev</div>
+              <div class="dc-sub">React Native · Flutter · Android</div>
+            </label>
+
+            <label class="domain-card">
+              <input type="radio" name="domain" value="DevOps / Cloud"/>
+              <span class="dc-check">✓</span>
+              <span class="dc-icon">☁️</span>
+              <div class="dc-title">DevOps / Cloud</div>
+              <div class="dc-sub">AWS · Docker · CI/CD · Linux</div>
+            </label>
+
+            <label class="domain-card">
+              <input type="radio" name="domain" value="Cybersecurity"/>
+              <span class="dc-check">✓</span>
+              <span class="dc-icon">🔒</span>
+              <div class="dc-title">Cybersecurity</div>
+              <div class="dc-sub">Pen Testing · OWASP · Networking</div>
+            </label>
+
+            <label class="domain-card">
+              <input type="radio" name="domain" value="Blockchain / Web3"/>
+              <span class="dc-check">✓</span>
+              <span class="dc-icon">🔗</span>
+              <div class="dc-title">Blockchain / Web3</div>
+              <div class="dc-sub">Solidity · Smart Contracts · DApps</div>
+            </label>
+
+            <label class="domain-card">
+              <input type="radio" name="domain" value="Digital Marketing"/>
+              <span class="dc-check">✓</span>
+              <span class="dc-icon">📣</span>
+              <div class="dc-title">Digital Marketing</div>
+              <div class="dc-sub">SEO · SEM · Social Media · Analytics</div>
+            </label>
+
+            <label class="domain-card">
+              <input type="radio" name="domain" value="Content Writing / Technical Writing"/>
+              <span class="dc-check">✓</span>
+              <span class="dc-icon">✍️</span>
+              <div class="dc-title">Content / Tech Writing</div>
+              <div class="dc-sub">Blogs · Docs · Copywriting</div>
+            </label>
+
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:18px;">
+          <label>Experience level in your chosen domain</label>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="expLevel" value="Beginner (0–6 months)"/>
+              <span class="custom-radio"></span>
+              <span class="ri-icon">🌱</span>
+              <div>
+                <div class="ri-label">Beginner</div>
+                <div class="ri-sub">0 – 6 months experience</div>
+              </div>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="expLevel" value="Intermediate (6–18 months)"/>
+              <span class="custom-radio"></span>
+              <span class="ri-icon">🔥</span>
+              <div>
+                <div class="ri-label">Intermediate</div>
+                <div class="ri-sub">6 – 18 months experience</div>
+              </div>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="expLevel" value="Advanced (18+ months)"/>
+              <span class="custom-radio"></span>
+              <span class="ri-icon">⚡</span>
+              <div>
+                <div class="ri-label">Advanced</div>
+                <div class="ri-sub">18+ months — confident in real projects</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-back" onclick="prevPage(2)">← Back</button>
+          <button class="btn btn-next" onclick="nextPage(2)">Continue →</button>
+        </div>
+        <div class="msg error" id="err2"></div>
+      </div>
+    </div>
+
+    <!-- ── PAGE 3: Background & Skills ── -->
+    <div class="page" id="page3">
+      <div class="card">
+        <div class="section-title"><span class="s-icon">🎓</span> Academic Background</div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Current Qualification</label>
+            <div class="field-wrap">
+              <span class="field-icon">🎓</span>
+              <input type="text" id="qualification" placeholder="e.g. B.E CSE 4th Year"/>
+            </div>
+          </div>
+          <div class="field">
+            <label>Year / Semester</label>
+            <div class="field-wrap">
+              <span class="field-icon">📅</span>
+              <input type="text" id="year" placeholder="e.g. 3rd Year / 6th Sem"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>College / University</label>
+          <div class="field-wrap">
+            <span class="field-icon">🏛️</span>
+            <input type="text" id="college" placeholder="Your institution name"/>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Degree / Branch</label>
+          <div class="radio-group grid-2">
+            <label class="radio-item">
+              <input type="radio" name="degree" value="B.E / B.Tech"/>
+              <span class="custom-radio"></span> 🏗️ B.E / B.Tech
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="degree" value="BCA / MCA"/>
+              <span class="custom-radio"></span> 💻 BCA / MCA
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="degree" value="BSc / MSc"/>
+              <span class="custom-radio"></span> 🔬 BSc / MSc
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="degree" value="MBA / BBA"/>
+              <span class="custom-radio"></span> 📈 MBA / BBA
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="degree" value="Diploma"/>
+              <span class="custom-radio"></span> 📜 Diploma
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="degree" value="Other"/>
+              <span class="custom-radio"></span> Other:&nbsp;
+              <input class="other-input" type="text" id="degreeOther" placeholder="specify…" onclick="selectOtherRadio(this)"/>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Skills / Tools you know</label>
+          <textarea id="skills" placeholder="e.g. React, Node.js, Python, SQL, Figma, Photoshop, Docker…"></textarea>
+          <p class="field-hint">List as many as you know — separated by commas</p>
+        </div>
+
+        <div class="field">
+          <label>Do you have any prior internship or work experience?</label>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="priorExp" value="No experience yet"/>
+              <span class="custom-radio"></span> ❌ No experience yet — ready to learn!
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="priorExp" value="1 previous internship"/>
+              <span class="custom-radio"></span> 🟡 1 previous internship
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="priorExp" value="2+ internships or projects"/>
+              <span class="custom-radio"></span> ✅ 2+ internships / real projects
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="priorExp" value="Full-time work experience"/>
+              <span class="custom-radio"></span> 💼 Full-time work experience
+            </label>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-back" onclick="prevPage(3)">← Back</button>
+          <button class="btn btn-next" onclick="nextPage(3)">Continue →</button>
+        </div>
+        <div class="msg error" id="err3"></div>
+      </div>
+    </div>
+
+    <!-- ── PAGE 4: Availability ── -->
+    <div class="page" id="page4">
+      <div class="card">
+        <div class="section-title"><span class="s-icon">⏱️</span> Availability & Work Style</div>
+
+        <div class="field">
+          <label>Can you start within 2 months? <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="startSoon" value="Yes, I'm ready now"/>
+              <span class="custom-radio"></span>
+              <span class="ri-icon">🚀</span>
+              <span class="ri-label">Yes — ready to start immediately!</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="startSoon" value="Within 1 month"/>
+              <span class="custom-radio"></span>
+              <span class="ri-icon">🗓️</span>
+              <span class="ri-label">Within 1 month</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="startSoon" value="1–2 months"/>
+              <span class="custom-radio"></span>
+              <span class="ri-icon">⏳</span>
+              <span class="ri-label">1 – 2 months (exams / notice period)</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="startSoon" value="More than 2 months"/>
+              <span class="custom-radio"></span>
+              <span class="ri-icon">📌</span>
+              <span class="ri-label">More than 2 months</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Preferred work mode <span class="req">*</span></label>
+          <div class="radio-group grid-3">
+            <label class="radio-item">
+              <input type="radio" name="workMode" value="Remote"/>
+              <span class="custom-radio"></span>
+              <span class="ri-label">🌐 Remote</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="workMode" value="Hybrid"/>
+              <span class="custom-radio"></span>
+              <span class="ri-label">🔀 Hybrid</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="workMode" value="On-site"/>
+              <span class="custom-radio"></span>
+              <span class="ri-label">🏢 On-site</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Hours available per week</label>
+          <div class="radio-group grid-2">
+            <label class="radio-item">
+              <input type="radio" name="hours" value="Less than 10 hrs"/>
+              <span class="custom-radio"></span> &lt; 10 hrs / week
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="hours" value="10–20 hrs"/>
+              <span class="custom-radio"></span> 10 – 20 hrs / week
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="hours" value="20–30 hrs"/>
+              <span class="custom-radio"></span> 20 – 30 hrs / week
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="hours" value="Full-time 30+ hrs"/>
+              <span class="custom-radio"></span> Full-time (30+ hrs)
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Communication preference</label>
+          <div class="radio-group grid-2">
+            <label class="radio-item">
+              <input type="radio" name="comms" value="WhatsApp"/>
+              <span class="custom-radio"></span> 💬 WhatsApp
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="comms" value="Email"/>
+              <span class="custom-radio"></span> 📧 Email
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="comms" value="Slack"/>
+              <span class="custom-radio"></span> 💼 Slack
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="comms" value="Discord"/>
+              <span class="custom-radio"></span> 🎮 Discord
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Why do you want to join? Tell us about yourself</label>
+          <textarea id="about" placeholder="Share your motivation, goals, side projects, or anything that makes you stand out…"></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-back" onclick="prevPage(4)">← Back</button>
+          <button class="btn btn-next" onclick="nextPage(4)">Continue →</button>
+        </div>
+        <div class="msg error" id="err4"></div>
+      </div>
+    </div>
+
+    <!-- ── PAGE 5: Links & Submit ── -->
+    <div class="page" id="page5">
+      <div class="card">
+        <div class="section-title"><span class="s-icon">🔗</span> Online Profiles</div>
+
+        <!-- LinkedIn follow card -->
+        <div class="li-card">
+          <div class="li-logo">
+            <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+              <path d="M9.5 13h3v10h-3V13zm1.5-4a1.75 1.75 0 110 3.5A1.75 1.75 0 0111 9zM14.5 13h2.8v1.4h.04c.4-.73 1.4-1.5 2.87-1.5C23 12.9 23.5 15 23.5 17.5V23h-3v-5c0-1.2-.02-2.73-1.67-2.73-1.67 0-1.93 1.3-1.93 2.65V23h-3V13z" fill="white"/>
+            </svg>
+          </div>
+          <div class="li-info">
+            <p>Follow Rahul on LinkedIn for updates &amp; announcements</p>
+            <a href="https://www.linkedin.com/in/rahul-r-6536022a0?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">linkedin.com/in/rahul-r-6536022a0</a>
+          </div>
+          <a class="li-btn" href="https://www.linkedin.com/in/rahul-r-6536022a0?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">Follow ＋</a>
+        </div>
+
+        <div class="field">
+          <label>Have you followed Rahul on LinkedIn? <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="followedLI" value="Yes"/>
+              <span class="custom-radio"></span> ✅ Yes, just followed!
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="followedLI" value="Already following"/>
+              <span class="custom-radio"></span> 👍 Already following
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="followedLI" value="Will follow soon"/>
+              <span class="custom-radio"></span> 🔜 Will follow soon
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Your LinkedIn Profile URL</label>
+          <div class="field-wrap">
+            <span class="field-icon">💼</span>
+            <input type="url" id="linkedinUrl" placeholder="https://linkedin.com/in/yourname"/>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>GitHub Profile URL</label>
+          <div class="field-wrap">
+            <span class="field-icon">🐙</span>
+            <input type="url" id="githubUrl" placeholder="https://github.com/yourusername"/>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Portfolio / Project Link <span style="color:var(--gray-5);font-weight:400;">(optional)</span></label>
+          <div class="field-wrap">
+            <span class="field-icon">🌐</span>
+            <input type="url" id="portfolioUrl" placeholder="https://yourportfolio.com"/>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>How did you hear about this internship? <span class="req">*</span></label>
+          <div class="radio-group grid-2">
+            <label class="radio-item">
+              <input type="radio" name="source" value="LinkedIn"/>
+              <span class="custom-radio"></span> 💼 LinkedIn
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="source" value="Instagram"/>
+              <span class="custom-radio"></span> 📸 Instagram
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="source" value="WhatsApp Group"/>
+              <span class="custom-radio"></span> 💬 WhatsApp Group
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="source" value="Friend Referral"/>
+              <span class="custom-radio"></span> 👥 Friend Referral
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="source" value="Telegram"/>
+              <span class="custom-radio"></span> ✈️ Telegram
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="source" value="Twitter / X"/>
+              <span class="custom-radio"></span> 🐦 Twitter / X
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="source" value="YouTube"/>
+              <span class="custom-radio"></span> 🎥 YouTube
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="source" value="College Notice Board"/>
+              <span class="custom-radio"></span> 📋 College Notice Board
+            </label>
+          </div>
+          <div class="radio-group" style="margin-top:9px;">
+            <label class="radio-item">
+              <input type="radio" name="source" value="Other"/>
+              <span class="custom-radio"></span> Other:&nbsp;
+              <input class="other-input" type="text" id="sourceOther" placeholder="specify…" onclick="selectOtherRadio(this)"/>
+            </label>
+          </div>
+        </div>
+
+        <!-- WHAT YOU GET -->
+        <div style="margin-top:28px;">
+          <div class="section-title"><span class="s-icon">🎁</span> What You'll Get</div>
+          <div class="perks-grid">
+            <div class="perk-item">
+              <span class="perk-icon">🏆</span>
+              <div class="perk-text"><strong>Certificate</strong><span>Internship certificate on completion</span></div>
+            </div>
+            <div class="perk-item">
+              <span class="perk-icon">💼</span>
+              <div class="perk-text"><strong>Real Projects</strong><span>Live client &amp; freelance projects</span></div>
+            </div>
+            <div class="perk-item">
+              <span class="perk-icon">🧑‍🏫</span>
+              <div class="perk-text"><strong>Mentorship</strong><span>1-on-1 guidance from Rahul</span></div>
+            </div>
+            <div class="perk-item">
+              <span class="perk-icon">🌐</span>
+              <div class="perk-text"><strong>Network</strong><span>Access to freelancing community</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HOW IT WORKS -->
+        <div style="margin-top:28px;">
+          <div class="section-title"><span class="s-icon">📌</span> How It Works</div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot">📝</div>
+              <div class="tl-content">
+                <div class="tl-head">Apply Here</div>
+                <div class="tl-desc">Fill this form completely and submit your application.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot">📞</div>
+              <div class="tl-content">
+                <div class="tl-head">Screening Call</div>
+                <div class="tl-desc">Short intro call via WhatsApp or Google Meet within 3 days.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot">🚀</div>
+              <div class="tl-content">
+                <div class="tl-head">Onboarding & Projects</div>
+                <div class="tl-desc">Get assigned to real projects and start building your portfolio.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot">🏆</div>
+              <div class="tl-content">
+                <div class="tl-head">Certificate & Beyond</div>
+                <div class="tl-desc">Receive your certificate and join the alumni freelancing network.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-back" onclick="prevPage(5)">← Back</button>
+          <button class="btn btn-submit" id="submitBtn" onclick="submitForm()">
+            Submit Application ✓
+          </button>
+        </div>
+        <div class="msg error" id="err5"></div>
+        <div class="msg info"  id="info5"></div>
+      </div>
+    </div>
+
+  </div><!-- /formArea -->
+
+  <!-- ── SUCCESS ── -->
+  <div id="successScreen">
+    <div class="success-icon">🎉</div>
+    <h2>You're <span>In!</span></h2>
+    <p>Thanks for applying to <strong>Rahul's Freelancing Internship</strong>! I'll reach out via WhatsApp or Email within 2–3 business days. Get ready to build something amazing! 🚀</p>
+    <div class="success-links">
+      <a class="success-link sl-wa" href="https://wa.me/" target="_blank">💬 Chat on WhatsApp</a>
+      <a class="success-link sl-li" href="https://www.linkedin.com/in/rahul-r-6536022a0?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">🔗 Connect on LinkedIn</a>
+    </div>
+  </div>
+
+  <div class="form-footer">
+    Built with ❤️ by <a href="#">Rahul</a> · Internship Program 2025 · All applications are confidential
+  </div>
+
+</div><!-- /wrapper -->
+
+<!-- ════ FIREBASE ════
+  🔴 Replace firebaseConfig below with your own config from Firebase Console
+  → Project Settings → Your Apps → Config
+-->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+  apiKey: "AIzaSyAKyjZme895uJSF6s3e0PaXjyo_O3SMmbI",
+  authDomain: "data-ed0d6.firebaseapp.com",
+  projectId: "data-ed0d6",
+  storageBucket: "data-ed0d6.firebasestorage.app",
+  messagingSenderId: "880498169859",
+  appId: "1:880498169859:web:43a78ba997f10c4f351636"
+};
+
+  const app = initializeApp(firebaseConfig);
+  const db  = getFirestore(app);
+  window._db = db;
+  window._addDoc = addDoc;
+  window._collection = collection;
+  window._serverTimestamp = serverTimestamp;
+</script>
+
+<script>
+  const TOTAL = 5;
+  const stepLabels = ['Personal Info','Domain Selection','Academic Background','Availability','Links & Submit'];
+  let currentPage = 1;
+
+  function buildDots() {
+    const w = document.getElementById('stepDots'); w.innerHTML = '';
+    for (let i = 1; i <= TOTAL; i++) {
+      const d = document.createElement('div');
+      d.className = 'step-dot' + (i < currentPage ? ' done' : i === currentPage ? ' active' : '');
+      w.appendChild(d);
+    }
+  }
+  function updateProgress(page) {
+    const pct = Math.round(((page - 1) / TOTAL) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('stepPct').textContent = pct + '%';
+    document.getElementById('stepLabel').textContent = `Step ${page} of ${TOTAL} — ${stepLabels[page-1]}`;
+    buildDots();
+  }
+  updateProgress(1);
+
+  function showPage(n, dir = 'forward') {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active','back-anim'));
+    const pg = document.getElementById('page' + n);
+    pg.classList.add('active');
+    if (dir === 'back') pg.classList.add('back-anim');
+    currentPage = n;
+    updateProgress(n);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function validate(page) {
+    clearErr(page);
+    if (page === 1) {
+      if (!v('fname')) return err(1, 'Please enter your first name.');
+      if (!v('lname')) return err(1, 'Please enter your last name.');
+      if (!v('email') || !/\S+@\S+\.\S+/.test(v('email'))) return err(1, 'Enter a valid email address.');
+      if (!v('phone') || !/^\+?[\d\s\-]{7,16}$/.test(v('phone'))) return err(1, 'Enter a valid WhatsApp number.');
+    }
+    if (page === 2) {
+      if (!selVal('domain')) return err(2, 'Please select a domain.');
+    }
+    if (page === 3) { /* optional fields */ }
+    if (page === 4) {
+      if (!selVal('startSoon')) return err(4, 'Please select your availability.');
+      if (!selVal('workMode'))  return err(4, 'Please select your preferred work mode.');
+    }
+    if (page === 5) {
+      if (!selVal('followedLI')) return err(5, 'Please confirm if you followed Rahul on LinkedIn.');
+      if (!selVal('source'))     return err(5, 'Please tell us how you heard about this.');
+    }
+    return true;
+  }
+
+  function nextPage(from) { if (validate(from) === true) showPage(from + 1, 'forward'); }
+  function prevPage(from) { showPage(from - 1, 'back'); }
+  window.nextPage = nextPage;
+  window.prevPage = prevPage;
+
+  function v(id) { return document.getElementById(id)?.value.trim(); }
+  function selVal(name) { const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : ''; }
+  function err(page, msg) { const el = document.getElementById('err' + page); el.textContent = msg; el.style.display = 'block'; return false; }
+  function clearErr(page) { const el = document.getElementById('err' + page); if (el) { el.textContent = ''; el.style.display = 'none'; } }
+  function selectOtherRadio(input) { const r = input.closest('.radio-item').querySelector('input[type=radio]'); if (r) r.checked = true; }
+  window.selectOtherRadio = selectOtherRadio;
+
+  async function submitForm() {
+    if (validate(5) !== true) return;
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Submitting…';
+
+    const sourceVal = selVal('source') === 'Other' ? (v('sourceOther') || 'Other') : selVal('source');
+    const degreeVal = selVal('degree') === 'Other' ? (v('degreeOther') || 'Other') : selVal('degree');
+
+    const payload = {
+      firstName:      v('fname'),
+      lastName:       v('lname'),
+      email:          v('email'),
+      phone:          v('phone'),
+      city:           v('city'),
+      gender:         selVal('gender'),
+      domain:         selVal('domain'),
+      expLevel:       selVal('expLevel'),
+      qualification:  v('qualification'),
+      academicYear:   v('year'),
+      college:        v('college'),
+      degree:         degreeVal,
+      skills:         v('skills'),
+      priorExp:       selVal('priorExp'),
+      startSoon:      selVal('startSoon'),
+      workMode:       selVal('workMode'),
+      hoursPerWeek:   selVal('hours'),
+      comms:          selVal('comms'),
+      about:          v('about'),
+      linkedinUrl:    v('linkedinUrl'),
+      followedLI:     selVal('followedLI'),
+      githubUrl:      v('githubUrl'),
+      portfolioUrl:   v('portfolioUrl'),
+      source:         sourceVal,
+      submittedAt:    window._serverTimestamp ? window._serverTimestamp() : new Date().toISOString()
+    };
+
+    try {
+      if (window._db && window._addDoc && window._collection) {
+        await window._addDoc(window._collection(window._db, 'freelance_intern_applications'), payload);
+      } else {
+        console.log('📋 Form payload (Firebase not configured yet):', payload);
+        await new Promise(r => setTimeout(r, 1400));
+      }
+      document.getElementById('formArea').style.display = 'none';
+      document.querySelector('.progress-wrap').style.display = 'none';
+      document.querySelector('.steps').style.display = 'none';
+      document.getElementById('successScreen').style.display = 'block';
+    } catch (e) {
+      console.error(e);
+      const el = document.getElementById('err5');
+      el.textContent = '⚠️ Submission failed. Please try again or contact me on WhatsApp.';
+      el.style.display = 'block';
+      btn.disabled = false;
+      btn.innerHTML = 'Submit Application ✓';
+    }
+  }
+  window.submitForm = submitForm;
+</script>
+
+</body>
+</html>
